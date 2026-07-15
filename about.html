@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About — Casa Marigold</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header>
+  <nav class="nav">
+    <a class="brand" href="index.html">
+      <svg class="mark" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="20" cy="20" r="19" stroke="#0B4F4A" stroke-width="2"/>
+        <path d="M12 24c2-8 6-12 8-12s6 4 8 12" stroke="#FF6B4A" stroke-width="2" stroke-linecap="round"/>
+        <circle cx="20" cy="14" r="2" fill="#FFB627"/>
+      </svg>
+      Casa Marigold
+    </a>
+    <ul class="navlinks">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="menu.html">Menu</a></li>
+      <li><a href="about.html">About</a></li>
+    </ul>
+    <button class="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  </nav>
+</header>
+
+<main>
+  <section class="wrap about-hero">
+    <p class="eyebrow">Our Story</p>
+    <h1>Started with a comal and a folding table.</h1>
+  </section>
+
+  <section class="wrap about-grid">
+    <div>
+      <p>Casa Marigold began in 2014 as a weekend stand at the Alameda farmers market — one comal, a folding table, and a recipe box of family salsas. Three years of Saturdays later, we opened our doors on 5th Street.</p>
+      <p>Everything on the menu still traces back to those recipes: my grandmother's al pastor marinade, my tío's salsa macha, and a horchata recipe nobody outside the family has ever gotten out of us.</p>
+      <p>We press our own tortillas, smoke our own meats, and close the kitchen the moment the salsas run low rather than cut corners. Come hungry — leave with a to-go container of salsa, on the house.</p>
+    </div>
+    <div class="stat-strip">
+      <div class="stat"><b>2014</b><span>Founded</span></div>
+      <div class="stat"><b>6</b><span>Salsas Daily</span></div>
+      <div class="stat"><b>100%</b><span>Made In-House</span></div>
+    </div>
+  </section>
+
+  <div class="crease"><span>Fold Here</span></div>
+
+  <section class="panel panel-teal contact-panel" id="contact">
+    <div class="wrap contact-wrap">
+      <div class="contact-info">
+        <p class="eyebrow">Get In Touch</p>
+        <h2>Questions, catering, or just to say hi.</h2>
+        <p>Drop us a line and we'll reply within a day. For same-day questions, calling the restaurant directly is fastest.</p>
+        <ul class="info-list">
+          <li>1420 Alameda St, your city</li>
+          <li>(555) 214-0192</li>
+          <li>hello@casamarigold.example</li>
+          <li>Tue–Sun, 11am–10pm</li>
+        </ul>
+      </div>
+
+      <form class="card" id="contact-form" novalidate>
+        <div class="field">
+          <label for="name">Name</label>
+          <input type="text" id="name" name="name">
+          <p class="error-msg">Please tell us your name.</p>
+        </div>
+        <div class="field">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email">
+          <p class="error-msg">Please enter a valid email address.</p>
+        </div>
+        <div class="field">
+          <label for="message">Message</label>
+          <textarea id="message" name="message" rows="5"></textarea>
+          <p class="error-msg">Please add a short message.</p>
+        </div>
+        <button class="btn btn-solid" type="submit">Send Message</button>
+        <p class="submit-note" id="submit-note"></p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot-row">
+    <div>
+      <p class="eyebrow">Casa Marigold</p>
+      <p class="fine">1420 Alameda St · Open Tue–Sun, 11am–10pm</p>
+    </div>
+    <p class="fine">&copy; 2026 Casa Marigold. All rights reserved.</p>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

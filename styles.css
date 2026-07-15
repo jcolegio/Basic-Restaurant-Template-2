@@ -1,0 +1,210 @@
+/* ===== Casa Marigold — Brochure Style ===== */
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,500&family=Work+Sans:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap');
+
+:root{
+  --marigold:#FFB627;
+  --papaya:#FF6B4A;
+  --teal:#0B4F4A;
+  --teal-deep:#08302D;
+  --paper:#FFF8ED;
+  --ink:#1F2421;
+  --line: rgba(31,36,33,0.18);
+  --radius: 2px;
+}
+
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:'Work Sans', sans-serif;
+  font-size:16px;
+  line-height:1.6;
+}
+img{max-width:100%;display:block;}
+a{color:inherit;}
+
+h1,h2,h3{
+  font-family:'Fraunces', serif;
+  margin:0 0 .4em;
+  letter-spacing:-.01em;
+}
+
+.eyebrow{
+  font-family:'Space Mono', monospace;
+  text-transform:uppercase;
+  font-size:.72rem;
+  letter-spacing:.16em;
+  color:var(--teal);
+}
+
+.wrap{max-width:1080px;margin:0 auto;padding:0 28px;}
+
+/* ---- Fold marks / brochure crease motif ---- */
+.crease{
+  display:flex;align-items:center;gap:10px;
+  margin:0; padding: 0 28px;
+}
+.crease::before,.crease::after{
+  content:"";flex:1;height:1px;
+  background-image:repeating-linear-gradient(90deg, var(--line) 0 8px, transparent 8px 14px);
+}
+.crease span{
+  font-family:'Space Mono',monospace;font-size:.68rem;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--teal);white-space:nowrap;
+}
+
+/* ---- Header ---- */
+header{
+  position:sticky;top:0;z-index:50;
+  background:var(--paper);
+  border-bottom:1px solid var(--line);
+}
+.nav{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:18px 28px;max-width:1080px;margin:0 auto;
+}
+.brand{
+  font-family:'Fraunces',serif;font-weight:700;font-size:1.4rem;
+  display:flex;align-items:center;gap:10px;
+}
+.brand .mark{width:30px;height:30px;flex:none;}
+.navlinks{display:flex;gap:30px;list-style:none;margin:0;padding:0;}
+.navlinks a{
+  text-decoration:none;font-family:'Space Mono',monospace;font-size:.78rem;
+  text-transform:uppercase;letter-spacing:.08em;color:var(--ink);
+  padding-bottom:4px;border-bottom:2px solid transparent;
+}
+.navlinks a:hover,.navlinks a.active{border-color:var(--papaya);color:var(--papaya);}
+.burger{display:none;background:none;border:1px solid var(--ink);border-radius:var(--radius);width:40px;height:36px;cursor:pointer;}
+.burger span{display:block;height:2px;background:var(--ink);margin:6px 8px;}
+
+@media(max-width:760px){
+  .navlinks{
+    position:absolute;top:64px;left:0;right:0;background:var(--paper);
+    flex-direction:column;padding:18px 28px;gap:16px;border-bottom:1px solid var(--line);
+    display:none;
+  }
+  .navlinks.open{display:flex;}
+  .burger{display:block;}
+}
+
+/* ---- Panels (brochure fold sections) ---- */
+.panel{padding:78px 0;}
+.panel-teal{background:var(--teal);color:var(--paper);}
+.panel-teal .eyebrow{color:var(--marigold);}
+
+.hero{
+  display:grid;grid-template-columns:1.1fr .9fr;gap:50px;align-items:center;
+  padding:70px 0 90px;
+}
+.hero h1{font-size:clamp(2.4rem,5vw,4rem);line-height:1.02;}
+.hero p.lede{font-size:1.15rem;max-width:46ch;}
+.hero-actions{display:flex;gap:16px;margin-top:28px;flex-wrap:wrap;}
+
+.btn{
+  font-family:'Space Mono',monospace;text-transform:uppercase;font-size:.78rem;
+  letter-spacing:.08em;padding:14px 26px;border-radius:var(--radius);text-decoration:none;
+  border:1px solid var(--ink); transition:transform .15s ease;
+}
+.btn:hover{transform:translateY(-2px);}
+.btn-solid{background:var(--papaya);border-color:var(--papaya);color:var(--paper);}
+.btn-outline{background:transparent;}
+.panel-teal .btn-outline{border-color:var(--paper);color:var(--paper);}
+
+.hero-art{
+  aspect-ratio:1/1.05;background:var(--marigold);border-radius:4px;
+  display:flex;align-items:center;justify-content:center;position:relative;
+  overflow:hidden;
+}
+.hero-art svg{width:70%;height:70%;}
+.hero-art::after{
+  content:"";position:absolute;inset:0;border:2px dashed rgba(31,36,33,.3);margin:14px;
+}
+
+/* ---- Feature trio ---- */
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--line);}
+.trio .cell{padding:34px 28px;border-right:1px solid var(--line);}
+.trio .cell:last-child{border-right:none;}
+.trio .num{font-family:'Space Mono',monospace;color:var(--papaya);font-size:.8rem;}
+.trio h3{font-size:1.25rem;margin-top:8px;}
+
+@media(max-width:760px){
+  .hero{grid-template-columns:1fr;}
+  .trio{grid-template-columns:1fr;}
+  .trio .cell{border-right:none;border-bottom:1px solid var(--line);}
+}
+
+/* ---- Menu teaser on home ---- */
+.taste{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:40px;}
+.taste-card{
+  background:var(--paper);border:1px solid var(--line);border-radius:4px;padding:24px;
+}
+.taste-card .tag{font-family:'Space Mono',monospace;font-size:.68rem;color:var(--teal);text-transform:uppercase;letter-spacing:.1em;}
+.taste-card h3{margin-top:8px;font-size:1.2rem;}
+.taste-card p{margin:6px 0 0;font-size:.92rem;color:#4a504c;}
+@media(max-width:760px){.taste{grid-template-columns:1fr;}}
+
+/* ---- Menu page: ticket/perforated style ---- */
+.ticket-head{padding:56px 0 20px;text-align:center;}
+.ticket-head h1{font-size:clamp(2rem,5vw,3rem);}
+
+.menu-groups{display:flex;flex-direction:column;gap:0;padding-bottom:80px;}
+.menu-group{border-top:1px solid var(--line);padding:44px 0;}
+.menu-group:last-child{border-bottom:1px solid var(--line);}
+.menu-group-head{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:22px;}
+.menu-group-head h2{font-size:1.6rem;}
+
+.menu-item{
+  display:grid;grid-template-columns:1fr auto;gap:6px 18px;
+  padding:16px 0;border-bottom:1px dashed var(--line);
+  align-items:start;
+}
+.menu-item:last-child{border-bottom:none;}
+.menu-item h4{margin:0;font-size:1.05rem;font-family:'Fraunces',serif;font-weight:600;}
+.menu-item p{margin:4px 0 0;font-size:.9rem;color:#565c58;max-width:52ch;grid-column:1/2;}
+.menu-item .price{
+  font-family:'Space Mono',monospace;color:var(--papaya);font-weight:700;
+  align-self:start;
+}
+
+/* ---- About page ---- */
+.about-hero{padding:64px 0 20px;}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:50px;padding:40px 0 80px;align-items:start;}
+.about-grid p{margin:0 0 16px;}
+.stat-strip{display:flex;gap:0;border:1px solid var(--line);border-radius:4px;overflow:hidden;}
+.stat{flex:1;padding:22px;text-align:center;border-right:1px solid var(--line);}
+.stat:last-child{border-right:none;}
+.stat b{display:block;font-family:'Fraunces',serif;font-size:1.7rem;color:var(--papaya);}
+.stat span{font-family:'Space Mono',monospace;font-size:.68rem;text-transform:uppercase;letter-spacing:.08em;}
+
+@media(max-width:760px){.about-grid{grid-template-columns:1fr;}.stat-strip{flex-direction:column;}.stat{border-right:none;border-bottom:1px solid var(--line);}}
+
+/* ---- Contact (lives on About page, brochure "back panel") ---- */
+.contact-panel{padding:70px 0;}
+.contact-wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:50px;}
+.contact-info h2{color:var(--paper);}
+.contact-info p{opacity:.85;}
+.info-list{list-style:none;margin:24px 0 0;padding:0;font-family:'Space Mono',monospace;font-size:.85rem;}
+.info-list li{padding:8px 0;border-bottom:1px solid rgba(255,248,237,.18);}
+
+form.card{background:var(--paper);color:var(--ink);border-radius:4px;padding:30px;}
+.field{margin-bottom:18px;}
+.field label{display:block;font-family:'Space Mono',monospace;font-size:.7rem;text-transform:uppercase;letter-spacing:.08em;margin-bottom:6px;color:var(--teal);}
+.field input,.field textarea{
+  width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:3px;
+  font-family:'Work Sans',sans-serif;font-size:.95rem;background:#fff;color:var(--ink);
+}
+.field input:focus,.field textarea:focus{outline:2px solid var(--papaya);outline-offset:1px;}
+.field.error input,.field.error textarea{border-color:var(--papaya);}
+.error-msg{font-size:.78rem;color:var(--papaya);margin-top:4px;display:none;}
+.field.error .error-msg{display:block;}
+.submit-note{font-size:.82rem;margin-top:10px;color:var(--teal);display:none;}
+.submit-note.show{display:block;}
+
+/* ---- Footer ---- */
+footer{background:var(--teal-deep);color:var(--paper);padding:40px 0;}
+.foot-row{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;}
+footer .eyebrow{color:var(--marigold);}
+footer .fine{font-family:'Space Mono',monospace;font-size:.72rem;opacity:.6;}
